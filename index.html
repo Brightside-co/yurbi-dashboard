@@ -1,0 +1,653 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Calibri','Segoe UI',sans-serif;}
+:root{--n:#33384C;--nd:#1E2235;--nl:#454B63;--ng:#6B7280;--w:#fff;--off:#F4F5F8;--b:#DDE0EA;--ok:#2D9B6F;--err:#C0392B;--warn:#E8A020;}
+body{background:var(--off);color:var(--n);font-size:13px;}
+.h{display:none!important;}
+button{cursor:pointer;font-family:inherit;}
+input,select,textarea{font-family:inherit;}
+#app{display:flex;min-height:100vh;}
+#sb{width:220px;min-width:220px;background:var(--nd);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;}
+.lb{padding:16px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08);}
+.li{display:block;width:56px;height:56px;object-fit:contain;margin-bottom:6px;}
+.lt{color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;}
+.ls{color:rgba(255,255,255,.35);font-size:9px;}
+nav{flex:1;padding:8px 8px;overflow-y:auto;}
+.nb{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;border:none;cursor:pointer;color:rgba(255,255,255,.5);background:transparent;font-size:12px;font-weight:500;text-align:left;transition:all .15s;margin-bottom:1px;}
+.nb:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);}
+.nb.on{background:rgba(255,255,255,.13);color:#fff;}
+.sb-user{padding:12px 12px 16px;border-top:1px solid rgba(255,255,255,.08);}
+.ua{width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;}
+.un{color:#fff;font-size:11px;font-weight:600;}
+.ur{color:rgba(255,255,255,.35);font-size:9px;}
+#main{margin-left:220px;flex:1;padding:22px 26px;min-height:100vh;}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.pt{font-size:19px;font-weight:700;color:var(--nd);}
+.ps{font-size:11px;color:var(--ng);margin-top:2px;}
+.pbar{background:#fff;border:1px solid var(--b);border-radius:9px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.tg{display:flex;gap:2px;background:var(--off);border-radius:7px;padding:3px;}
+.tb{padding:5px 12px;border-radius:5px;border:none;font-size:11px;font-weight:700;cursor:pointer;color:var(--ng);background:transparent;transition:all .15s;}
+.tb.on{background:var(--n);color:#fff;}
+.psel{padding:6px 9px;border-radius:7px;border:1px solid var(--b);font-size:11px;color:var(--n);background:#fff;outline:none;}
+.plb{font-size:10px;font-weight:700;color:var(--ng);margin-right:3px;}
+.card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:16px 18px;margin-bottom:16px;}
+.ct{font-size:13px;font-weight:700;color:var(--nd);margin-bottom:2px;}
+.cs{font-size:10px;color:var(--ng);margin-bottom:12px;}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+.kpi{background:#fff;border:1px solid var(--b);border-radius:9px;padding:14px 16px;}
+.kl{font-size:9px;font-weight:700;color:var(--ng);text-transform:uppercase;letter-spacing:.5px;}
+.kv{font-size:22px;font-weight:700;color:var(--nd);margin:5px 0 2px;}
+.kh{font-size:9px;color:var(--ng);}
+.cr2{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px;}
+.cr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.tbl{width:100%;border-collapse:collapse;font-size:11px;}
+.tbl th{background:var(--n);color:#fff;padding:8px 11px;font-weight:700;font-size:10px;text-align:left;}
+.tbl th.r{text-align:right;}
+.tbl td{padding:7px 11px;border-bottom:1px solid var(--b);}
+.tbl td.r{text-align:right;}
+.tbl tr:nth-child(even) td{background:var(--off);}
+.dp{color:var(--ok);font-weight:700;}
+.dn{color:var(--err);font-weight:700;}
+.ct-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
+.ctab{padding:5px 13px;border-radius:999px;border:1px solid var(--b);font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:var(--ng);transition:all .15s;}
+.ctab.on{background:var(--n);color:#fff;border-color:var(--n);}
+.inp{padding:6px 9px;border:1px solid var(--b);border-radius:7px;font-size:11px;color:var(--n);background:#fff;outline:none;}
+.inp:focus{border-color:var(--n);}
+.btn{padding:6px 13px;border-radius:7px;border:none;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s;}
+.bpri{background:var(--n);color:#fff;}
+.bpri:hover{background:var(--nl);}
+.bsm{padding:4px 9px;font-size:10px;}
+.berr{background:#fce8e8;color:var(--err);}
+.bout{background:#fff;color:var(--n);border:1px solid var(--b);}
+.bout:hover{background:var(--off);}
+.bgreen{background:#e8f6ef;color:var(--ok);}
+.cs-wrap{width:14px;height:14px;border-radius:3px;border:2px solid var(--b);cursor:pointer;flex-shrink:0;}
+.cp-pop{position:absolute;z-index:999;background:#fff;border:1px solid var(--b);border-radius:9px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);width:200px;}
+.sw-grid{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px;}
+.sw{width:20px;height:20px;border-radius:3px;cursor:pointer;border:2px solid transparent;}
+.sw:hover,.sw.sel{border-color:var(--nd);}
+#lp{min-height:100vh;background:var(--nd);display:flex;align-items:center;justify-content:center;}
+.lb2{background:#fff;border-radius:14px;padding:40px 36px;width:340px;}
+.llogo{text-align:center;margin-bottom:24px;}
+.limg{width:72px;height:72px;object-fit:contain;margin-bottom:8px;}
+.lt2{font-size:18px;font-weight:700;color:var(--nd);}
+.ls2{font-size:11px;color:var(--ng);margin-top:2px;}
+.fl{font-size:10px;font-weight:700;color:var(--ng);display:block;margin-bottom:4px;}
+.fi{width:100%;padding:8px 11px;border:1px solid var(--b);border-radius:7px;font-size:12px;color:var(--n);outline:none;box-sizing:border-box;}
+.fi:focus{border-color:var(--n);}
+.btn-login{width:100%;padding:10px;border-radius:8px;border:none;background:var(--n);color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;}
+.btn-login:hover{background:var(--nl);}
+.lerr{color:var(--err);font-size:10px;margin-bottom:9px;display:flex;align-items:center;gap:4px;}
+.rb{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;}
+.rb-admin{background:#fce8e8;color:var(--err);}
+.rb-editor{background:#fef3cd;color:#b37a00;}
+.rb-viewer{background:#e8f6ef;color:var(--ok);}
+.rb-on{background:#e8f6ef;color:var(--ok);}
+.rb-off{background:#f0f0f0;color:#999;}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.exp-card{border:1px solid var(--b);border-radius:9px;padding:20px 16px;text-align:center;}
+.ai-panel{background:var(--nd);border-radius:10px;padding:16px 18px;margin-top:14px;color:#fff;}
+.ai-inp{flex:1;padding:7px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:11px;outline:none;}
+.ai-inp::placeholder{color:rgba(255,255,255,.3);}
+@media(max-width:768px){#sb{transform:translateX(-220px);}#main{margin-left:0;padding:14px;}.kg{grid-template-columns:repeat(2,1fr);}.cr2,.cr3{grid-template-columns:1fr;}.exp-grid{grid-template-columns:1fr;}}
+</style>
+
+<div id="lp">
+  <div class="lb2">
+    <div class="llogo">
+      <img class="limg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAABIWklEQVR42u1dd3xUxfY/M3Pv9t1UqoCgqID6LLG3DYqQhICAhA4B6b2F3nsNgSQQCC2kUEJCCyAQCCCIIF0BBQFB6UV67x3h/Z7fztn17t0NWb6S5P3yZ0927s6cmXPOnDlzZg5jjBbCIomGiJqRUSiRlCIiCoSUVCQqKSI+paiSqpKkSiIqiiqiCkoqSiIqSalICi0oiaqiSmDhvyvdHfDuEhsR2ftu+773vc9SHNgFh3d/55w9c+bMmTN3sUajnA== " id="limg-el" alt="Yurbi Capital" style="display:none"/>
+      <div style="width:72px;height:72px;background:var(--nd);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;" id="licon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="lt2">Yurbi Capital</div>
+      <div class="ls2">Investment Management Dashboard</div>
+    </div>
+    <div id="lerr" class="lerr h">⚠ Invalid credentials or account disabled.</div>
+    <div style="margin-bottom:12px"><label class="fl">EMAIL</label><input class="fi" id="li-e" type="email" placeholder="you@yurbicapital.com"/></div>
+    <div style="margin-bottom:18px;position:relative"><label class="fl">PASSWORD</label><input class="fi" id="li-p" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="btn-login" onclick="doLogin()">Sign In</button>
+    <div style="margin-top:14px;font-size:9px;color:var(--ng);text-align:center">yurbicapital.com · Powered by Brightside</div>
+  </div>
+</div>
+
+<div id="app" class="h">
+  <div id="sb">
+    <div class="lb">
+      <img id="sb-logo" src="" alt="Yurbi Capital" style="display:block;width:48px;height:48px;object-fit:contain;margin-bottom:6px;filter:brightness(0) invert(1)"/>
+      <div class="lt">Yurbi Capital</div>
+      <div class="ls">yurbicapital.com</div>
+    </div>
+    <nav id="snav"></nav>
+    <div class="sb-user">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+        <div class="ua" id="uav">YC</div>
+        <div><div class="un" id="unm">Admin</div><div class="ur" id="url">admin</div></div>
+      </div>
+      <button style="background:none;border:none;color:rgba(255,255,255,.3);font-size:10px;cursor:pointer;display:flex;align-items:center;gap:4px;" onclick="doLogout()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out
+      </button>
+    </div>
+  </div>
+  <div id="main">
+    <div class="ph">
+      <div><div class="pt" id="ptitle">Dashboard</div><div class="ps" id="psub">Yurbi Capital · Jan 2026</div></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn bout bsm" id="pg-export-btn" onclick="quickExport()" style="display:none">⬇ Export Page</button>
+        <span class="rb" id="hrb"></span>
+      </div>
+    </div>
+    <div class="pbar" id="pbar">
+      <div class="tg">
+        <button class="tb on" onclick="setView('monthly')" id="btn-m">Monthly</button>
+        <button class="tb" onclick="setView('quarterly')" id="btn-q">Quarterly</button>
+      </div>
+      <span><span class="plb">YEAR</span><select class="psel" id="sel-yr" onchange="onPC()"></select></span>
+      <span id="mwrap"><span class="plb">MONTH</span><select class="psel" id="sel-mo" onchange="onPC()"></select></span>
+      <span id="qwrap" class="h"><span class="plb">QUARTER</span><select class="psel" id="sel-qt" onchange="onPC()"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></span>
+    </div>
+    <div id="tc"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const LOGO_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAABIWklEQVR42u1dd3xUxfY/M3Pv9t1UqoCgqID6LLG3DYqQhICAhA4B6b2F3nsNgSQQCC2kUEJCCyAQCCCIIF0BBQFB6UV67x3h/Z7fztn17t0NWb6S5P3yZ0927s6cmXPOnDl';
+
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const QTRS=['Q1','Q2','Q3','Q4'];
+const N='#33384C';
+
+const USERS=[
+  {id:'1',email:'admin@yurbicapital.com',password:'YC-Admin-2026!',name:'Nadine A.',role:'admin',active:true},
+  {id:'2',email:'editor@yurbicapital.com',password:'YC-Edit-2026!',name:'Editor',role:'editor',active:true},
+  {id:'3',email:'viewer@yurbicapital.com',password:'YC-View-2026!',name:'Viewer',role:'viewer',active:true},
+];
+
+const CATS=[
+  {id:'banks',label:'Banks',period:'monthly'},
+  {id:'hedgefunds',label:'Hedgefunds',period:'monthly'},
+  {id:'vc',label:'VC Funds',period:'monthly'},
+  {id:'crypto',label:'Crypto',period:'monthly'},
+  {id:'pp',label:'Private Placements',period:'monthly'},
+  {id:'pe',label:'PE Funds',period:'quarterly'},
+];
+const CC={banks:'#4472C4',hedgefunds:'#E7298A',vc:'#E6AB02',crypto:'#F4A460',pp:'#80B1D3',pe:'#B3DE69'};
+const PERM={admin:{data:true,export:true,admin:true,edit:true},editor:{data:true,export:true,admin:false,edit:true},viewer:{data:false,export:false,admin:false,edit:false}};
+
+function mkYr(){const m={};MONTHS.forEach(x=>m[x]={value:'',pct:''});const q={};QTRS.forEach(x=>q[x]={value:'',pct:''});return{monthly:m,quarterly:q};}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function pn(v){const n=parseFloat(String(v||'').replace(/,/g,''));return isNaN(n)?0:n;}
+function fmt(v){if(!pn(v))return'—';return Number(pn(v)).toLocaleString(undefined,{maximumFractionDigits:2});}
+function fmtP(v){if(!pn(v))return'—';return pn(v).toFixed(2)+'%';}
+function prevM(m){const i=MONTHS.indexOf(m);return i===0?MONTHS[11]:MONTHS[i-1];}
+function prevQ(q){const i=QTRS.indexOf(q);return i===0?QTRS[3]:QTRS[i-1];}
+function prevYM(y,m){return m==='Jan'?y-1:y;}
+function prevYQ(y,q){return q==='Q1'?y-1:y;}
+
+const INIT={
+  banks:[{id:'b1',name:'CDR/UBS',color:'#D95F02'},{id:'b2',name:'Citi Group',color:'#4472C4'},{id:'b3',name:'Asia Mandate',color:'#7030A0'},{id:'b4',name:'Julius Baer',color:'#ED7D31'},{id:'b5',name:'Abbas 33 Degrees',color:'#7570B3'},{id:'b6',name:'03 (60./40) portfolio',color:'#A9D18E'},{id:'b7',name:'Alumia@JB',color:'#1B9E77'}],
+  hedgefunds:[{id:'h1',name:'Long only Fund',color:'#E7298A'},{id:'h2',name:'LAMPA Capital',color:'#66A61E'}],
+  vc:[{id:'v1',name:'Steel Atlas Fund II',color:'#E6AB02'},{id:'v2',name:'Northgate Fund (NVPX)',color:'#A6761D'},{id:'v3',name:'Namek (BOAF1)',color:'#666'},{id:'v4',name:'Namek (BOAF2)',color:'#1F78B4'},{id:'v5',name:'Namek (BOAF3)',color:'#33A02C'},{id:'v6',name:'Unbound VC II',color:'#FB9A99'},{id:'v7',name:'Page One Ventures',color:'#E31A1C'},{id:'v8',name:'Mindshift Capital',color:'#FDBF6F'},{id:'v9',name:'Rising Tide Fund',color:'#FF7F00'},{id:'v10',name:'BY fund II',color:'#CAB2D6'},{id:'v11',name:'BY fund III',color:'#6A3D9A'},{id:'v12',name:'Race Capital',color:'#FFFF99'},{id:'v13',name:'TCP Healthcare',color:'#B15928'},{id:'v14',name:'Kayan Ventures',color:'#8DD3C7'},{id:'v15',name:'SVVI FoF 1',color:'#FFFFB3'},{id:'v16',name:'SVVI FoF II',color:'#BEBADA'},{id:'v17',name:'Maza Capital',color:'#FB8072'}],
+  crypto:[{id:'c1',name:'Crypto 1',color:'#F4A460'}],
+  pp:[{id:'p1',name:'SVVI loan agreement',color:'#80B1D3'},{id:'p2',name:'Saba Africa',color:'#FDB462'},{id:'p3',name:'Ambit Partners Co Invest',color:'#B3DE69'},{id:'p4',name:'Tabby (Good Carry SPV)',color:'#FCCDE5'},{id:'p5',name:'Replit (Bridge Ventures)',color:'#D9D9D9'},{id:'p6',name:'Replit (Good Carry FG)',color:'#BC80BD'},{id:'p7',name:'Aalo Atomics',color:'#CCEBC5'},{id:'p8',name:'Easy Storage',color:'#FFED6F'},{id:'p9',name:'Psi quantum',color:'#2E91E5'},{id:'p10',name:'OXMAR PARTNERS LTD',color:'#E15F99'},{id:'p11',name:'Oryx Legacy',color:'#1CA71C'},{id:'p12',name:'Brooklane Capital',color:'#FB0D0D'},{id:'p13',name:'Invisible',color:'#3366CC'},{id:'p14',name:'Bennie Insurance',color:'#DC3912'},{id:'p15',name:'Easy ship',color:'#FF9900'},{id:'p16',name:'Cambridge Medical Tech',color:'#109618'},{id:'p17',name:'Search Fund Ambit',color:'#990099'},{id:'p18',name:'Search fund Edmond',color:'#0099C6'},{id:'p19',name:'Avenue Fund (Private Debt)',color:'#DD4477'},{id:'p20',name:'Investcorp shares',color:'#66AA00'},{id:'p21',name:'SVVI (Zafer Younes GP)',color:'#B82E2E'},{id:'p22',name:'Carni Store',color:'#316395'},{id:'p23',name:'Elevate-pay',color:'#994499'},{id:'p24',name:'Baly',color:'#22AA99'},{id:'p25',name:'Toters Aug 2024',color:'#AAAA11'},{id:'p26',name:'Toters (no discount)',color:'#6633CC'},{id:'p27',name:'Toters',color:'#E67300'},{id:'p28',name:'Data Centre Paris',color:'#8B0707'},{id:'p29',name:'Data Centre Chicago',color:'#651067'},{id:'p30',name:'SIHMKAT Agri',color:'#329262'},{id:'p31',name:'Madfoo3at',color:'#5574A6'},{id:'p32',name:'Vytalize',color:'#3B3EAC'},{id:'p33',name:'Medrar/2Tuff2tap',color:'#B77322'},{id:'p34',name:'Little Thinking Minds',color:'#16D620'},{id:'p35',name:'Oasis Ventures 1',color:'#B91383'},{id:'p36',name:'Progressive Gen Studios',color:'#F4359E'},{id:'p37',name:'Aspire (Talal)',color:'#9C5935'},{id:'p38',name:'UBCC (Kutub)',color:'#A9C413'},{id:'p39',name:'Fortune (Thara2)',color:'#2A778D'},{id:'p40',name:'Al Hidab (Tala Hills)',color:'#668D1C'},{id:'p41',name:'Technical Univ College',color:'#BEA413'},{id:'p42',name:'Aqaba Education (9.5%)',color:'#0C5922'}],
+  pe:[{id:'pe1',name:'InvestCorp (23192)',color:'#B3DE69'},{id:'pe2',name:'Investcorp Saudi Pre IPO',color:'#FCCDE5'},{id:'pe3',name:'Founders Fund Growth 2',color:'#D9D9D9'},{id:'pe4',name:'ARCTOS Sports fund',color:'#BC80BD'},{id:'pe5',name:'Mesirow',color:'#CCEBC5'}],
+};
+
+const DEMO={banks:[[750,6.3],[500,5.2],[410,4.8],[320,3.1],[260,2.9],[180,2.4],[90,1.1]],hedgefunds:[[200,3.5],[150,2.8]],vc:[[80,1.2],[120,2.1],[60,.9],[70,1.1],[55,.8],[90,1.4],[45,.7],[110,1.8],[65,1.0],[85,1.3],[95,1.5],[50,.8],[130,2.0],[75,1.2],[100,1.6],[110,1.7],[88,1.4]],crypto:[[300,8.5]],pp:[[100,2],[80,1.5],[150,3],[200,4],[120,2.5],[90,1.8],[75,1.5],[60,1.2],[180,3.5],[50,1],[65,1.3],[110,2.2],[45,.9],[70,1.4],[55,1.1],[130,2.6],[95,1.9],[85,1.7],[200,4],[160,3.2],[75,1.5],[40,.8],[110,2.2],[90,1.8],[120,2.4],[115,2.3],[125,2.5],[180,3.6],[160,3.2],[70,1.4],[55,1.1],[95,1.9],[45,.9],[60,1.2],[80,1.6],[50,1],[70,1.4],[110,2.2],[130,2.6],[90,1.8],[75,1.5],[85,1.7]],pe:[[1710,8.4],[1710,8.4],[1710,8.4],[1710,8.4],[1710,8.4]]};
+
+function seedData(ents){
+  const out={};
+  Object.entries(ents).forEach(([cat,arr])=>{
+    out[cat]=arr.map((e,i)=>{
+      const ne={...e,data:{2026:mkYr()}};
+      const d=DEMO[cat]&&DEMO[cat][i];
+      if(d){const[v,p]=d;MONTHS.forEach(m=>{ne.data[2026].monthly[m]={value:String(v),pct:String(p)};});QTRS.forEach(q=>{ne.data[2026].quarterly[q]={value:String(v*3),pct:String(p)};});}
+      return ne;
+    });
+  });
+  return out;
+}
+
+let S={
+  user:null,users:JSON.parse(JSON.stringify(USERS)),
+  entities:seedData(JSON.parse(JSON.stringify(INIT))),
+  year:2026,month:'Jan',quarter:'Q1',view:'monthly',
+  tab:'dashboard',cat:'banks',cp:null,
+  charts:{},
+  idealAssets:{2026:{}},
+};
+MONTHS.forEach(m=>{S.idealAssets[2026][m]='';});
+
+function getVal(e,cat,yr){const yd=e.data[yr]||mkYr();if(cat.period==='quarterly')return pn(yd.quarterly[S.quarter]?.value);return pn(yd.monthly[S.month]?.value);}
+function can(p){return PERM[S.user?.role||'viewer'][p]||false;}
+
+function doLogin(){
+  const em=document.getElementById('li-e').value.trim();
+  const pw=document.getElementById('li-p').value;
+  const u=S.users.find(x=>x.email===em&&x.password===pw&&x.active);
+  if(!u){document.getElementById('lerr').classList.remove('h');return;}
+  document.getElementById('lerr').classList.add('h');
+  S.user=u;
+  document.getElementById('lp').classList.add('h');
+  document.getElementById('app').classList.remove('h');
+  initApp();
+}
+document.getElementById('li-p').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function doLogout(){
+  S.user=null;S.tab='dashboard';
+  document.getElementById('app').classList.add('h');
+  document.getElementById('lp').classList.remove('h');
+  document.getElementById('li-e').value='';document.getElementById('li-p').value='';
+}
+
+function initApp(){
+  const u=S.user;
+  document.getElementById('sb-logo').src='data:image/png;base64,'+LOGO_B64;
+  document.getElementById('uav').textContent=u.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('unm').textContent=u.name;
+  document.getElementById('url').textContent=u.role;
+  buildNav();buildYearSel();buildMonthSel();renderTab();
+}
+
+function buildNav(){
+  const tabs=[
+    {id:'dashboard',label:'Dashboard',ic:'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'},
+    ...(can('data')?[{id:'data',label:'Data Entry',ic:'M3 3h18v18H3V3zM3 9h18M9 21V9'}]:[]),
+    {id:'charts',label:'Charts',ic:'M18 20V10M12 20V4M6 20v-6'},
+    ...(can('export')?[{id:'export',label:'Export',ic:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'}]:[]),
+    ...(can('admin')?[{id:'admin',label:'Users',ic:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'}]:[]),
+  ];
+  document.getElementById('snav').innerHTML=tabs.map(t=>`<button class="nb${S.tab===t.id?' on':''}" onclick="switchTab('${t.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0"><path d="${t.ic}"/></svg>${t.label}</button>`).join('');
+  const hrb=document.getElementById('hrb');hrb.textContent=S.user.role;hrb.className='rb rb-'+S.user.role;
+}
+
+function buildYearSel(){
+  const s=document.getElementById('sel-yr');s.innerHTML='';
+  for(let y=2022;y<=2031;y++){const o=document.createElement('option');o.value=y;o.textContent=y;if(y===S.year)o.selected=true;s.appendChild(o);}
+}
+function buildMonthSel(){
+  const s=document.getElementById('sel-mo');
+  s.innerHTML=MONTHS.map(m=>`<option${m===S.month?' selected':''}>${m}_${S.year}</option>`).join('');
+}
+function setView(v){
+  S.view=v;
+  ['monthly','quarterly'].forEach(x=>{document.getElementById('btn-'+x[0]).classList.toggle('on',x===v);});
+  document.getElementById('mwrap').classList.toggle('h',v!=='monthly');
+  document.getElementById('qwrap').classList.toggle('h',v!=='quarterly');
+  renderTab();
+}
+function onPC(){
+  S.year=parseInt(document.getElementById('sel-yr').value);
+  const mv=document.getElementById('sel-mo').value;S.month=mv.split('_')[0];
+  S.quarter=document.getElementById('sel-qt').value;
+  buildMonthSel();renderTab();
+}
+function switchTab(id){S.tab=id;buildNav();renderTab();}
+
+function renderTab(){
+  const showExport=S.tab==='dashboard'||S.tab==='charts';
+  document.getElementById('pg-export-btn').style.display=showExport?'':'none';
+  document.getElementById('pbar').style.display=S.tab==='admin'?'none':'';
+  const titles={dashboard:'Dashboard',data:'Data Entry',charts:'Charts',export:'Export',admin:'User Management'};
+  document.getElementById('ptitle').textContent=titles[S.tab]||'';
+  document.getElementById('psub').textContent=`Yurbi Capital · ${S.view==='monthly'?S.month+' ':S.quarter+' '}${S.year}`;
+  destroyCharts();
+  const tc=document.getElementById('tc');
+  if(S.tab==='dashboard')tc.innerHTML=renderDash();
+  else if(S.tab==='data')tc.innerHTML=renderData();
+  else if(S.tab==='charts')tc.innerHTML=renderCharts();
+  else if(S.tab==='export')tc.innerHTML=renderExport();
+  else if(S.tab==='admin')tc.innerHTML=renderAdmin();
+  if(S.tab==='dashboard')buildDashCharts();
+  if(S.tab==='charts')buildCatChart();
+}
+function destroyCharts(){Object.values(S.charts).forEach(c=>{try{c.destroy();}catch(e){}});S.charts={};}
+
+function getTotals(){
+  return CATS.map(cat=>{
+    const v=(S.entities[cat.id]||[]).reduce((s,e)=>s+getVal(e,cat,S.year),0);
+    return{name:cat.label,value:v,color:CC[cat.id],id:cat.id};
+  }).filter(t=>t.value>0);
+}
+function getSP(){return(S.entities.banks||[]).reduce((acc,e)=>{const yd=e.data[S.year]||mkYr();const v=pn(yd.monthly[S.month]?.value);const p=pn(yd.monthly[S.month]?.pct);acc.tv+=v;acc.wp+=v*p;return acc;},{tv:0,wp:0});}
+
+function renderDash(){
+  const totals=getTotals();
+  const grand=totals.reduce((s,t)=>s+t.value,0);
+  const sp=getSP();const sumP=sp.tv?sp.wp/sp.tv:0;
+  const banks=(S.entities.banks||[]).map(e=>{const yd=e.data[S.year]||mkYr();return{name:e.name,value:pn(yd.monthly[S.month]?.value),pct:pn(yd.monthly[S.month]?.pct),color:e.color};}).filter(d=>d.value>0).sort((a,b)=>b.value-a.value);
+
+  const prevM_=prevM(S.month);const prevYr=prevYM(S.year,S.month);const prevQ_=prevQ(S.quarter);const prevYQ_=prevYQ(S.year,S.quarter);
+  let vRows='';
+  CATS.forEach(cat=>{
+    const ents=S.entities[cat.id]||[];let cur=0,prev=0;
+    ents.forEach(e=>{const yd=e.data[S.year]||mkYr();const py=e.data[S.view==='monthly'?prevYr:prevYQ_]||mkYr();if(S.view==='monthly'){cur+=pn(yd.monthly[S.month]?.value);prev+=pn(py.monthly[prevM_]?.value);}else{cur+=pn(yd.quarterly[S.quarter]?.value);prev+=pn(py.quarterly[prevQ_]?.value);}});
+    const d=cur-prev;const dc=d>0?'dp':d<0?'dn':'';
+    vRows+=`<tr><td style="font-weight:700">${cat.label}</td><td class="r">${fmt(prev)}</td><td class="r">${fmt(cur)}</td><td class="r ${dc}">${d!==0?(d>0?'+':'')+fmt(d):'—'}</td></tr>`;
+  });
+  const pl=S.view==='monthly'?prevM_:prevQ_;const cl=S.view==='monthly'?S.month:S.quarter;
+  const idealVal=pn((S.idealAssets[S.year]||{})[S.month]);
+
+  return`
+<div class="kg">
+  <div class="kpi"><div class="kl">Total AUM</div><div class="kv">${grand?fmt(grand):'—'}</div><div class="kh">All asset classes</div></div>
+  <div class="kpi"><div class="kl">Blended Return</div><div class="kv">${sumP?sumP.toFixed(2)+'%':'—'}</div><div class="kh">Banks weighted · auto-calculated</div></div>
+  <div class="kpi"><div class="kl">S&amp;P YTD</div><div class="kv">—</div><div class="kh">Enter in Benchmarks tab</div></div>
+  <div class="kpi"><div class="kl">Blackrock 60/40</div><div class="kv">—</div><div class="kh">Enter in Benchmarks tab</div></div>
+</div>
+
+<div class="cr2">
+  <div class="card">
+    <div class="ct">Banks — ${S.month} ${S.year}</div>
+    <div class="cs">Monthly value by entity · YTD% above each bar</div>
+    ${banks.length?'<div style="position:relative;height:260px"><canvas id="bar-c"></canvas></div>':'<div style="height:200px;display:flex;align-items:center;justify-content:center;color:var(--ng);font-size:12px">No bank data for this period</div>'}
+  </div>
+  <div class="card">
+    <div class="ct">Total Assets — ${S.view==='monthly'?S.month:S.quarter} ${S.year}</div>
+    <div class="cs">Asset class breakdown (donut)</div>
+    ${totals.length?'<div style="position:relative;height:260px"><canvas id="donut-c"></canvas></div>':'<div style="height:200px;display:flex;align-items:center;justify-content:center;color:var(--ng);font-size:12px">No data</div>'}
+  </div>
+</div>
+
+<div class="cr2">
+  <div class="card">
+    <div class="ct">Quarterly Distribution — ${S.quarter} ${S.year}</div>
+    <div class="cs">All asset classes by total value (pie)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
+      <div style="position:relative;height:240px"><canvas id="pie-c"></canvas></div>
+      <div id="pie-leg" style="font-size:10px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Actual vs Ideal Total Assets — ${S.month} ${S.year}</div>
+    <div class="cs">Compare actual monthly AUM against your target · <a href="#" onclick="event.preventDefault();document.getElementById('ideal-input').focus()" style="color:var(--n)">set ideal below</a></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <span style="font-size:11px;color:var(--ng)">Ideal for ${S.month}:</span>
+      <input class="inp" id="ideal-input" value="${(S.idealAssets[S.year]||{})[S.month]||''}" placeholder="Enter target value..." style="width:160px" onchange="setIdeal(this.value)" oninput="setIdeal(this.value)"/>
+    </div>
+    <div style="position:relative;height:180px"><canvas id="avsi-c"></canvas></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ct">Variance: ${pl} → ${cl} ${S.year}</div>
+  <div class="cs">Change in total value per asset class</div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Asset Class</th><th class="r">${pl}</th><th class="r">${cl}</th><th class="r">Difference</th></tr></thead><tbody>${vRows}</tbody></table></div>
+</div>
+
+<div class="ai-panel">
+  <div style="font-size:12px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Claude AI Analysis
+  </div>
+  <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:9px">Ask for investment analysis. Requires backend API connection to enable live responses.</div>
+  <div style="display:flex;gap:8px"><input class="ai-inp" id="ai-q" placeholder="e.g. Analyse Banks performance in ${S.month} ${S.year}..." onkeydown="if(event.key==='Enter')runAI()"/><button class="btn bpri bsm" onclick="runAI()">Ask Claude</button></div>
+  <div id="ai-res" style="margin-top:10px;font-size:11px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.06);border-radius:7px;padding:10px 12px;display:none;line-height:1.6"></div>
+</div>`;
+}
+
+function setIdeal(v){
+  if(!S.idealAssets[S.year])S.idealAssets[S.year]={};
+  S.idealAssets[S.year][S.month]=v;
+  buildAvsIChart();
+}
+
+function buildAvsIChart(){
+  if(S.charts.avsi){try{S.charts.avsi.destroy();}catch(e){}}
+  const c=document.getElementById('avsi-c');if(!c)return;
+  const totals=getTotals();
+  const actual=totals.reduce((s,t)=>s+t.value,0);
+  const ideal=pn((S.idealAssets[S.year]||{})[S.month]);
+  S.charts.avsi=new Chart(c,{
+    type:'bar',
+    data:{labels:['Actual','Ideal'],datasets:[{data:[actual,ideal],backgroundColor:['#33384C','#A8B0C4'],borderRadius:6,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fmt(ctx.raw)}`}}},scales:{x:{grid:{display:false},ticks:{font:{family:'Calibri',size:11}}},y:{grid:{color:'#EEF0F6'},ticks:{font:{family:'Calibri',size:11}}}}}
+  });
+}
+
+function buildDashCharts(){
+  const banks=(S.entities.banks||[]).map(e=>{const yd=e.data[S.year]||mkYr();return{name:e.name.split(' ')[0],full:e.name,value:pn(yd.monthly[S.month]?.value),pct:pn(yd.monthly[S.month]?.pct),color:e.color};}).filter(d=>d.value>0).sort((a,b)=>b.value-a.value);
+  const totals=getTotals();
+
+  if(banks.length&&document.getElementById('bar-c')){
+    const maxY=Math.max(...banks.map(b=>b.value))*1.25;
+    S.charts.bar=new Chart(document.getElementById('bar-c'),{
+      type:'bar',
+      data:{labels:banks.map(b=>b.name),datasets:[{data:banks.map(b=>b.value),backgroundColor:banks.map(b=>b.color),borderRadius:5,borderSkipped:false}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${banks[c.dataIndex].full}: ${fmt(c.raw)}`}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:'Calibri',size:10}}},y:{max:maxY,grid:{color:'#EEF0F6'},ticks:{font:{family:'Calibri',size:10}}}},layout:{padding:{top:28}}},
+      plugins:[{id:'ytdLabels',afterDatasetsDraw(chart){const{ctx,data,scales:{x,y}}=chart;ctx.save();ctx.font='bold 10px Calibri';ctx.fillStyle=N;ctx.textAlign='center';data.datasets[0].data.forEach((v,i)=>{if(!v)return;const meta=chart.getDatasetMeta(0);const bar=meta.data[i];const pct=banks[i].pct;if(pct){ctx.fillText('YTD '+pct+'%',bar.x,bar.y-8);}});ctx.restore();}}]
+    });
+  }
+
+  if(totals.length&&document.getElementById('donut-c')){
+    S.charts.donut=new Chart(document.getElementById('donut-c'),{
+      type:'doughnut',
+      data:{labels:totals.map(t=>t.name),datasets:[{data:totals.map(t=>t.value),backgroundColor:totals.map(t=>t.color),borderWidth:2,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{font:{family:'Calibri',size:10},padding:6,boxWidth:9}},tooltip:{callbacks:{label:c=>`${c.label}: ${fmt(c.raw)}`}}}}
+    });
+  }
+
+  if(totals.length&&document.getElementById('pie-c')){
+    S.charts.pie=new Chart(document.getElementById('pie-c'),{
+      type:'pie',
+      data:{labels:totals.map(t=>t.name),datasets:[{data:totals.map(t=>t.value),backgroundColor:totals.map(t=>t.color),borderWidth:2,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmt(c.raw)}`}}}}
+    });
+    const total=totals.reduce((s,t)=>s+t.value,0);
+    const leg=document.getElementById('pie-leg');
+    if(leg)leg.innerHTML=totals.map(t=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:9px;height:9px;border-radius:2px;background:${t.color};flex-shrink:0"></span><span style="font-size:10px;color:var(--n)">${t.name} — ${total?(t.value/total*100).toFixed(1):0}%</span></div>`).join('');
+  }
+  buildAvsIChart();
+}
+
+function buildCatChart(){
+  const cat=CATS.find(c=>c.id===S.cat);if(!cat)return;
+  const ents=(S.entities[S.cat]||[]).map(e=>{const yd=e.data[S.year]||mkYr();const v=cat.period==='quarterly'?pn(yd.quarterly[S.quarter]?.value):pn(yd.monthly[S.month]?.value);const p=cat.period==='quarterly'?pn(yd.quarterly[S.quarter]?.pct):pn(yd.monthly[S.month]?.pct);return{name:e.name.length>18?e.name.slice(0,18)+'…':e.name,full:e.name,value:v,pct:p,color:e.color};}).filter(d=>d.value>0).sort((a,b)=>b.value-a.value);
+  if(!ents.length||!document.getElementById('cat-c'))return;
+  const maxX=Math.max(...ents.map(e=>e.value))*1.2;
+  S.charts.cat=new Chart(document.getElementById('cat-c'),{
+    type:'bar',
+    data:{labels:ents.map(e=>e.name),datasets:[{data:ents.map(e=>e.value),backgroundColor:ents.map(e=>e.color),borderRadius:4,borderSkipped:false}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${ents[c.dataIndex].full}: ${fmt(c.raw)} · YTD ${ents[c.dataIndex].pct}%`}}},scales:{x:{max:maxX,grid:{color:'#EEF0F6'},ticks:{font:{family:'Calibri',size:10}}},y:{grid:{display:false},ticks:{font:{family:'Calibri',size:10}}}}},
+    plugins:[{id:'ytdR',afterDatasetsDraw(chart){const{ctx,data}=chart;ctx.save();ctx.font='bold 9px Calibri';ctx.fillStyle=N;data.datasets[0].data.forEach((v,i)=>{if(!v)return;const meta=chart.getDatasetMeta(0);const bar=meta.data[i];const p=ents[i].pct;if(p){ctx.textAlign='left';ctx.fillText('YTD '+p+'%',bar.x+5,bar.y+3);}});ctx.restore();}}]
+  });
+}
+
+const SWATCHES=['#4472C4','#ED7D31','#A9D18E','#7030A0','#1B9E77','#D95F02','#7570B3','#E7298A','#66A61E','#E6AB02','#A6761D','#666','#1F78B4','#33A02C','#FB9A99','#E31A1C','#FDBF6F','#FF7F00','#CAB2D6','#6A3D9A','#B15928','#8DD3C7','#80B1D3','#FDB462','#B3DE69','#33384C','#F4A460','#2E91E5'];
+
+function renderData(){
+  const cat=CATS.find(c=>c.id===S.cat);
+  const ents=S.entities[S.cat]||[];
+  const periods=cat.period==='quarterly'?QTRS:MONTHS;
+  const sp=cat.period==='quarterly'?S.quarter:S.month;
+  const ctabs=CATS.map(c=>`<button class="ctab${c.id===S.cat?' on':''}" onclick="setCat('${c.id}')">${c.label} <span style="opacity:.5">${S.entities[c.id]?.length||0}</span></button>`).join('');
+  const addRow=`<div style="display:flex;gap:7px;align-items:center;margin-bottom:12px"><input class="inp" id="nen" placeholder="New entity name..." style="width:240px" onkeydown="if(event.key==='Enter')addEnt()"/><button class="btn bpri bsm" onclick="addEnt()">+ Add</button></div>`;
+  const hCols=periods.map(p=>`<th colspan="2" style="${p===sp?'background:#33384C22;':''}">${p}_${S.year}</th>`).join('');
+  const sCols=periods.map(()=>'<th class="r" style="font-size:9px;color:var(--ng)">Value</th><th class="r" style="font-size:9px;color:var(--ng)">YTD%</th>').join('');
+  const rows=ents.map((e,ri)=>{
+    const yd=e.data[S.year]||mkYr();
+    const cols=periods.map(p=>{const pd=cat.period==='quarterly'?yd.quarterly[p]:yd.monthly[p];const isSel=p===sp;return`<td style="${isSel?'background:#33384C06;':''};border-left:1px solid var(--b)"><input class="inp" style="width:65px;padding:3px 5px;font-size:11px;${isSel?'border-color:#33384C40;':''}" value="${pd?.value||''}" onchange="updV('${e.id}','${cat.period==='quarterly'?'quarterly':'monthly'}','${p}','value',this.value)"/></td><td style="${isSel?'background:#33384C06;':''}"><input class="inp" style="width:55px;padding:3px 5px;font-size:11px;" value="${pd?.pct||''}" onchange="updV('${e.id}','${cat.period==='quarterly'?'quarterly':'monthly'}','${p}','pct',this.value)"/></td>`;}).join('');
+    return`<tr style="background:${ri%2===0?'#fff':'var(--off)'}">
+      <td style="white-space:nowrap;min-width:160px">
+        <div style="display:flex;align-items:center;gap:6px;position:relative">
+          <div class="cs-wrap" style="background:${e.color}" onclick="toggleCP('${e.id}')"></div>
+          <span style="font-size:11px;font-weight:500">${e.name}</span>
+          <div id="cp-${e.id}" class="cp-pop h">${buildCP(e.id,e.color)}</div>
+        </div>
+      </td>${cols}
+      <td><button class="btn berr bsm" onclick="remEnt('${e.id}')">✕</button></td>
+    </tr>`;
+  }).join('');
+  return`<div class="ct-tabs">${ctabs}</div><div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div><div class="ct">${cat.label}</div><div class="cs">${cat.period==='quarterly'?'Quarterly':'Monthly'} · ${S.year}</div></div>${addRow}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th style="min-width:160px">Entity</th>${hCols}<th></th></tr><tr style="background:var(--off)"><td></td>${sCols}<td></td></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function buildCP(id,cur){
+  const sw=SWATCHES.map(c=>`<div class="sw${c===cur?' sel':''}" style="background:${c}" onclick="setColor('${id}','${c}')"></div>`).join('');
+  return`<div class="sw-grid">${sw}</div><input type="color" value="${cur}" style="width:100%;height:26px;border:1px solid var(--b);border-radius:5px;cursor:pointer" onchange="setColor('${id}',this.value)"/>`;
+}
+function toggleCP(id){const el=document.getElementById('cp-'+id);if(!el)return;const was=el.classList.contains('h');document.querySelectorAll('.cp-pop').forEach(p=>p.classList.add('h'));if(was)el.classList.remove('h');}
+function setColor(id,c){for(const cat of Object.keys(S.entities)){S.entities[cat]=S.entities[cat].map(e=>e.id===id?{...e,color:c}:e);}document.querySelectorAll('.cp-pop').forEach(p=>p.classList.add('h'));renderTab();}
+function setCat(id){S.cat=id;renderTab();}
+function addEnt(){const inp=document.getElementById('nen');if(!inp||!inp.value.trim())return;S.entities[S.cat]=[...S.entities[S.cat]||[],{id:uid(),name:inp.value.trim(),color:N,data:{[S.year]:mkYr()}}];renderTab();}
+function remEnt(id){for(const c of Object.keys(S.entities)){S.entities[c]=S.entities[c].filter(e=>e.id!==id);}renderTab();}
+function updV(eid,pt,pk,field,val){for(const c of Object.keys(S.entities)){S.entities[c]=S.entities[c].map(e=>{if(e.id!==eid)return e;const nd={...e.data};if(!nd[S.year])nd[S.year]=mkYr();if(pt==='monthly')nd[S.year].monthly[pk]={...nd[S.year].monthly[pk],[field]:val};else nd[S.year].quarterly[pk]={...nd[S.year].quarterly[pk],[field]:val};return{...e,data:nd};});}}
+
+function renderCharts(){
+  const cat=CATS.find(c=>c.id===S.cat);
+  const ctabs=CATS.map(c=>`<button class="ctab${c.id===S.cat?' on':''}" onclick="setCatCh('${c.id}')">${c.label}</button>`).join('');
+  const pm=prevM(S.month);const pq=prevQ(S.quarter);const py=prevYM(S.year,S.month);const pyq=prevYQ(S.year,S.quarter);
+  const pl=cat.period==='quarterly'?pq:pm;const cl=cat.period==='quarterly'?S.quarter:S.month;
+  const ents=S.entities[S.cat]||[];
+  let vRows='';
+  ents.forEach(e=>{
+    const yd=e.data[S.year]||mkYr();const pyd=e.data[cat.period==='quarterly'?pyq:py]||mkYr();
+    const cur=cat.period==='quarterly'?pn(yd.quarterly[S.quarter]?.value):pn(yd.monthly[S.month]?.value);
+    const prev=cat.period==='quarterly'?pn(pyd.quarterly[pq]?.value):pn(pyd.monthly[pm]?.value);
+    const d=cur-prev;const dc=d>0?'dp':d<0?'dn':'';
+    vRows+=`<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${e.color};margin-right:6px;vertical-align:middle"></span>${e.name}</td><td class="r">${fmt(prev)}</td><td class="r">${fmt(cur)}</td><td class="r ${dc}">${d!==0?(d>0?'+':'')+fmt(d):'—'}</td></tr>`;
+  });
+  const h=Math.max(260,ents.filter(e=>{const yd=e.data[S.year]||mkYr();return pn(cat.period==='quarterly'?yd.quarterly[S.quarter]?.value:yd.monthly[S.month]?.value)>0;}).length*36+80);
+  return`
+<div class="ct-tabs">${ctabs}</div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+  <button class="btn bout bsm" onclick="exportPagePDF()">⬇ Export PDF</button>
+</div>
+<div class="card">
+  <div class="ct">${cat.label} — ${cat.period==='quarterly'?S.quarter:S.month} ${S.year}</div>
+  <div class="cs">YTD% labels above each bar</div>
+  <div style="position:relative;height:${h}px"><canvas id="cat-c"></canvas></div>
+</div>
+<div class="card">
+  <div class="ct">Variance: ${pl} → ${cl} ${S.year}</div>
+  <div class="cs">Entity-level change</div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Entity</th><th class="r">${pl}</th><th class="r">${cl}</th><th class="r">Diff</th></tr></thead><tbody>${vRows}</tbody></table></div>
+</div>`;
+}
+function setCatCh(id){S.cat=id;destroyCharts();document.getElementById('tc').innerHTML=renderCharts();buildCatChart();}
+
+function renderExport(){
+  const totals=getTotals();const grand=totals.reduce((s,t)=>s+t.value,0);
+  let sRows='';
+  CATS.forEach((cat,ri)=>{
+    const ents=S.entities[cat.id]||[];const total=ents.reduce((s,e)=>s+getVal(e,cat,S.year),0);
+    sRows+=`<tr style="background:${ri%2===0?'#fff':'var(--off)'}"><td style="font-weight:700">${cat.label}</td><td class="r">${ents.length}</td><td class="r">${fmt(total)||'—'}</td><td class="r" style="color:var(--ng);font-size:10px">${cat.period}</td></tr>`;
+  });
+  return`
+<div class="exp-grid" style="margin-bottom:16px">
+  <div class="exp-card">
+    <div style="font-size:26px;margin-bottom:9px">📊</div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:5px">CSV — Selected Month</div>
+    <div style="font-size:10px;color:var(--ng);margin-bottom:14px;line-height:1.5">Exports only the selected month/quarter — not the full year</div>
+    <button class="btn bpri" onclick="exportCSV(false)">Export ${S.view==='monthly'?S.month:S.quarter} ${S.year}</button>
+  </div>
+  <div class="exp-card">
+    <div style="font-size:26px;margin-bottom:9px">📅</div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:5px">CSV — Full Year</div>
+    <div style="font-size:10px;color:var(--ng);margin-bottom:14px;line-height:1.5">All entities, all months/quarters for ${S.year}</div>
+    <button class="btn bout" onclick="exportCSV(true)">Export Full ${S.year}</button>
+  </div>
+  <div class="exp-card">
+    <div style="font-size:26px;margin-bottom:9px">📄</div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:5px">PDF — Dashboard</div>
+    <div style="font-size:10px;color:var(--ng);margin-bottom:14px;line-height:1.5">Print-ready PDF of the current dashboard view</div>
+    <button class="btn bgreen" onclick="exportPagePDF()">Export PDF</button>
+  </div>
+</div>
+<div class="card" style="background:#fef9ed;border-color:#f0d890">
+  <div class="ct" style="color:#7a5c00">PPTX Export</div>
+  <div class="cs" style="margin-bottom:10px">To generate a full PowerPoint presentation, use the Python script included in your YurbiReport folder:</div>
+  <code style="display:block;background:#fff;border:1px solid var(--b);border-radius:7px;padding:10px 12px;font-size:11px;color:var(--n)">cd ~/Desktop/YurbiReport<br>python3 report_generator.py --xlsx Template_V3.xlsx --template report_template.pptx --out ./output</code>
+  <div style="font-size:10px;color:#7a5c00;margin-top:8px">💡 Export CSV first, update Template_V3.xlsx with the data, then run the script.</div>
+</div>
+<div class="card">
+  <div class="ct" style="margin-bottom:12px">Summary — ${S.view==='monthly'?S.month:S.quarter} ${S.year} · Total AUM: <strong>${fmt(grand)}</strong></div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Category</th><th class="r">Entities</th><th class="r">Total Value</th><th class="r">Period</th></tr></thead><tbody>${sRows}</tbody></table></div>
+</div>`;
+}
+
+function exportCSV(fullYear){
+  const rows=[['Category','Entity','Period','Type','Value','YTD%']];
+  CATS.forEach(cat=>{
+    (S.entities[cat.id]||[]).forEach(e=>{
+      const yd=e.data[S.year];if(!yd)return;
+      if(fullYear){
+        if(cat.period==='monthly'){MONTHS.forEach(m=>{const pd=yd.monthly[m];if(pd?.value)rows.push([cat.label,e.name,`${m}_${S.year}`,'monthly',pd.value,pd.pct||'']);});}
+        else{QTRS.forEach(q=>{const pd=yd.quarterly[q];if(pd?.value)rows.push([cat.label,e.name,`${q}_${S.year}`,'quarterly',pd.value,pd.pct||'']);});}
+      } else {
+        if(cat.period==='monthly'){const pd=yd.monthly[S.month];if(pd?.value)rows.push([cat.label,e.name,`${S.month}_${S.year}`,'monthly',pd.value,pd.pct||'']);}
+        else{const pd=yd.quarterly[S.quarter];if(pd?.value)rows.push([cat.label,e.name,`${S.quarter}_${S.year}`,'quarterly',pd.value,pd.pct||'']);}
+      }
+    });
+  });
+  const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`Yurbi_${S.year}_${fullYear?'full':S.view==='monthly'?S.month:S.quarter}.csv`;a.click();
+}
+
+function exportPagePDF(){window.print();}
+function quickExport(){exportPagePDF();}
+
+function renderAdmin(){
+  if(!can('admin'))return'<div class="card"><p style="color:var(--err)">Access denied.</p></div>';
+  const rows=S.users.map((u,ri)=>`
+    <tr style="background:${ri%2===0?'#fff':'var(--off)'}">
+      <td style="font-weight:600"><span style="display:inline-flex;width:26px;height:26px;border-radius:999px;background:#33384C15;align-items:center;justify-content:center;font-size:9px;font-weight:700;margin-right:7px">${u.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>${u.name}${u.id===S.user.id?' <span style="font-size:9px;color:var(--ng)">(you)</span>':''}</td>
+      <td style="color:var(--ng);font-size:11px">${u.email}</td>
+      <td>${u.id===S.user.id?`<span class="rb rb-${u.role}">${u.role}</span>`:`<select class="inp" style="padding:3px 7px;font-size:10px" onchange="updRole('${u.id}',this.value)"><option${u.role==='admin'?' selected':''}>admin</option><option${u.role==='editor'?' selected':''}>editor</option><option${u.role==='viewer'?' selected':''}>viewer</option></select>`}</td>
+      <td><span class="rb ${u.active?'rb-on':'rb-off'}">${u.active?'Active':'Disabled'}</span></td>
+      <td>${u.id!==S.user.id?`<button class="btn bout bsm" onclick="togUser('${u.id}')">${u.active?'Disable':'Enable'}</button> <button class="btn berr bsm" onclick="delUser('${u.id}')">Remove</button>`:''}</td>
+    </tr>`).join('');
+  return`
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div><div class="ct">User Management</div><div class="cs">${S.users.length} accounts · yurbicapital.com</div></div>
+    <button class="btn bpri" onclick="showAddUser()">+ Add User</button>
+  </div>
+  <div id="auf" class="h" style="background:var(--off);border-radius:9px;padding:14px;margin-bottom:14px">
+    <div style="font-weight:700;margin-bottom:10px;font-size:12px">New User</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px">
+      <div><label class="fl">NAME</label><input class="inp" id="nu-n" placeholder="Full name" style="width:100%"/></div>
+      <div><label class="fl">EMAIL</label><input class="inp" id="nu-e" placeholder="user@yurbicapital.com" style="width:100%"/></div>
+      <div><label class="fl">PASSWORD</label><input class="inp" id="nu-p" type="password" placeholder="Password" style="width:100%"/></div>
+      <div><label class="fl">ROLE</label><select class="inp" id="nu-r" style="width:100%"><option>viewer</option><option>editor</option><option>admin</option></select></div>
+    </div>
+    <div style="display:flex;gap:7px"><button class="btn bpri bsm" onclick="createUser()">✓ Create</button><button class="btn bout bsm" onclick="hideAddUser()">Cancel</button></div>
+  </div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
+</div>
+<div class="card">
+  <div class="ct" style="margin-bottom:12px">Role Permissions</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    ${[['admin','#fce8e8','var(--err)','Full control + user mgmt','✓ Dashboard\n✓ Data entry + edit\n✓ Charts\n✓ Export (CSV, PDF)\n✓ User management'],['editor','#fef3cd','#b37a00','Data entry + charts','✓ Dashboard\n✓ Data entry + edit\n✓ Charts\n✓ Export (CSV, PDF)\n✗ User management'],['viewer','#e8f6ef','var(--ok)','View only — no editing, no export','✓ Dashboard\n✓ Charts\n✗ Data entry\n✗ Export\n✗ User management']].map(([r,bg,c,d,p])=>`
+    <div style="border:1px solid var(--b);border-radius:8px;padding:13px">
+      <span class="rb rb-${r}" style="margin-bottom:7px;display:inline-block">${r}</span>
+      <div style="font-size:10px;color:var(--ng);margin-bottom:7px">${d}</div>
+      <div style="font-size:10px;color:var(--n);white-space:pre-line;line-height:1.8">${p}</div>
+    </div>`).join('')}
+  </div>
+</div>`;
+}
+
+function showAddUser(){document.getElementById('auf').classList.remove('h');}
+function hideAddUser(){document.getElementById('auf').classList.add('h');}
+function createUser(){const n=document.getElementById('nu-n').value.trim();const e=document.getElementById('nu-e').value.trim();const p=document.getElementById('nu-p').value;const r=document.getElementById('nu-r').value;if(!n||!e||!p)return;S.users.push({id:uid(),name:n,email:e,password:p,role:r,active:true});renderTab();}
+function updRole(id,r){S.users=S.users.map(u=>u.id===id?{...u,role:r}:u);}
+function togUser(id){S.users=S.users.map(u=>u.id===id?{...u,active:!u.active}:u);renderTab();}
+function delUser(id){if(id===S.user.id)return;S.users=S.users.filter(u=>u.id!==id);renderTab();}
+
+async function runAI(){
+  const q=document.getElementById('ai-q')?.value?.trim();if(!q)return;
+  const res=document.getElementById('ai-res');if(!res)return;
+  res.style.display='block';res.textContent='Analysing...';
+  const banks=(S.entities.banks||[]).map(e=>{const yd=e.data[S.year]||mkYr();return`${e.name}: ${pn(yd.monthly[S.month]?.value)} (YTD ${pn(yd.monthly[S.month]?.pct)}%)`;}).join('; ');
+  const totals=getTotals().map(t=>`${t.name}: ${fmt(t.value)}`).join('; ');
+  const ctx=`Yurbi Capital MENA family office. Period: ${S.month} ${S.year}. Banks: ${banks}. Asset totals: ${totals}. Question: ${q}`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:ctx}]})});
+    const d=await r.json();res.textContent=d.content?.[0]?.text||'No response.';
+  }catch(e){res.textContent='Connect your backend proxy to enable live Claude AI analysis for this portfolio.';}
+}
+
+document.addEventListener('click',e=>{if(!e.target.closest('.cs-wrap')&&!e.target.closest('.cp-pop')){document.querySelectorAll('.cp-pop').forEach(p=>p.classList.add('h'));}});
+</script>
